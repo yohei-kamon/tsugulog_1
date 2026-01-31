@@ -1,0 +1,21 @@
+---
+description: データベーススキーマとPeeWee ORMの使用規則
+globs: models.py
+---
+
+# Database & ORM Rules
+
+## 技術スタック
+- **Database**: SQLite (tsugulog.db)
+- **ORM**: PeeWee 3.17.0
+
+## テーブル定義 (Models)
+- **User**: username, email, password(hash), profile_image, bio, created_at
+- **Post**: user, content_type(photo/video), file_path, file_path_2(比較用), caption, is_comparison(bool), created_at
+- **Like**: user, post (UniqueIndex: user & post)
+- **Follow**: from_user, to_user
+- **Comment**: user, post, content, created_at
+
+## 実装規約
+- モデル操作は必ず `models.py` に定義されたPeeWeeのクラスを使用すること。
+- 外部キー制約を適切に設定し、N+1問題を回避するために `prefetch` や `join` を活用すること。

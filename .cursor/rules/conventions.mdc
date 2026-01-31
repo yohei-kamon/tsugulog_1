@@ -1,0 +1,23 @@
+---
+description: ディレクトリ構造、コーディングスタイル、UI/UX規約
+globs: **/*
+---
+
+# Development Conventions
+
+## ディレクトリ構造
+- `/static/uploads/`: ユーザー投稿メディア（.gitignoreで除外）
+- `/templates/`: HTMLテンプレート（Jinja2）
+- `app.py`: メインロジック・ルーティング
+- `models.py`: DB定義
+
+## UI/UX (Frontend)
+- **CSS**: Bootstrap 5.3 (CDN)
+- **Icons**: Font Awesome 6.x (CDN)
+- **JavaScript**: Vanilla JS (ES6+)。jQueryは使用せず `fetch API` を推奨。
+- **レスポンシブ**: モバイルファーストで設計（カード型レイアウト）。
+
+## セキュリティ
+- パスワードは `werkzeug.security` でハッシュ化して保存。
+- テンプレート出力時は Jinja2 の自動エスケープを活用し、XSSを防止。
+- `.gitignore` に `tsugulog.db`、`venv/`、`__pycache__/`、`static/uploads/*` を含める。

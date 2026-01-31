@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        {% for post in posts %}
+        <div class="card mb-4 shadow-sm">
+            <!-- カードヘッダー: ユーザー名をクリックして詳細画面へ -->
+            <div class="card-header bg-white border-0 py-3 d-flex align-items-center">
+                <a href="/post/{{ post.id }}" class="text-decoration-none text-dark d-flex align-items-center">
+                    <i class="fa-solid fa-circle-user fa-lg me-2 text-secondary"></i>
+                    <strong>@{{ post.user.username }}</strong>
+                </a>
+            </div>
+
+            <!-- メインコンテンツエリア -->
+            {% if post.is_comparison %}
+                <!-- 2画面比較動画（タイムライン用簡易表示） -->
+                <div class="row g-0 bg-black align-items-center" style="min-height: 300px;">
+                    <div class="col-6 border-end border-secondary">
+                        <video id="v1-{{post.id}}" src="/static/uploads/{{post.file_path}}" class="w-100" muted playsinline></video>
+                    </div>
+                    <div class="col-6">
+                        <video id="v2-{{post.id}}" src="/static/uploads/{{post.file_path_2}}" class="w-100" muted playsinline></video>
+                    </div>
+                </div>
+                <div class="d-grid bg-light border-bottom">
+                    <button class="btn btn-dark btn-sm rounded-0 py-2" onclick="syncPlay({{post.id}})">
+                        <i class="fa-solid fa-play-pause me-2"></i>同時再生 / 停止
+                    </button>
+                </div>
+            {% else %}
+                <!-- 通常の投稿（写真または動画） -->
+                <div class="bg-black d-flex align-items-center" style="min-height: 300px;">
+                    {% if post.content_type == 'photo' %}
+                        <img src="/static/uploads/{{post.file_path}}" class="w-100">
+                    {% else %}
+                        <video src="/static/uploads/{{post.file_path}}" class="w-100" controls></video>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <!-- カードボディ: キャプション・いいね等 -->
+            <div class="card-body">
+                <div class="mb-3">
+                    <button class="btn btn-link p-0 me-3 text-dark text-decoration-none"><i class="fa-regular fa-heart fa-xl"></i></button>
+                    <button class="btn btn-link p-0 text-dark text-decoration-none"><i class="fa-regular fa-comment fa-xl"></i></button>
+                </div>
+                <p class="card-text mb-1">
+                    <a href="/post/{{ post.id }}" class="text-decoration-none text-dark">
+                        <strong>{{ post.user.username }}</strong>
+                    </a> 
+                    {{ post.caption }}
+                </p>
+                <small class="text-muted text-uppercase" style="font-size: 0.7rem;">
+                    {{ post.created_at.strftime('%Y年%m月%d日 %H:%M') }}
+                </small>
+            </div>
+
+            <!-- カードフッター: 詳細画面・AI解析へのボタン -->
+            <div class="card-footer bg-white border-top-0 d-grid pb-3">
+                <a href="/post/{{ post.id }}" class="btn btn-outline-primary btn-sm fw-bold">
+                    <i class="fa-solid fa-magnifying-glass-chart me-1"></i> 詳細表示・AI解析画面へ
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center mt-5">
+            <i class="fa-regular fa-images fa-4x text-muted mb-3"></i>
+            <p class="lead">投稿がまだありません。</p>
+            <a href="/post/create" class="btn btn-primary">最初の投稿をする</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- タイムライン用の同期再生JavaScript -->
+<script>
+function syncPlay(postId) {
+    const v1 = document.getElementById(`v1-${postId}`);
+    const v2 = document.getElementById(`v2-${postId}`);
+    
+    if (v1.paused) {
+        // 同期を合わせるために時間を0に戻して再生（必要に応じて現在の時間に合わせる等に調整可）
+        v1.currentTime = 0;
+        v2.currentTime = 0;
+        v1.play();
+        v2.play();
+    } else {
+        v1.pause();
+        v2.pause();
+    }
+}
+</script>
+{% endblock %}

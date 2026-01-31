@@ -1,0 +1,22 @@
+---
+description: Python 3.9+ および Flask 3.0 の実装規約
+globs: app.py, forms.py
+---
+
+# Python & Flask Conventions
+
+## 環境
+- **Python**: 3.9以上
+- **Framework**: Flask 3.0.0
+- **Port**: 8000 (app.run(port=8000))
+
+## フォーム・バリデーション
+- **Flask-WTF**: すべてのユーザー入力フォーム（Register, Login）で使用。
+- **CSRF保護**: すべてのPOSTリクエストにおいて有効化。
+
+## ファイル処理
+- **Pillow**: 画像アップロード時に `thumbnail((800, 800))` を適用。
+- **Secure Filename**: `werkzeug.utils.secure_filename` を使用して保存。
+
+## エラーハンドリング
+- データベース接続エラーやファイル保存エラーは適切に `try-except` で処理し、ユーザーに `flash` メッセージを表示すること。

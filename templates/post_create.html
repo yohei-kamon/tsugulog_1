@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 card p-4 shadow-sm">
+        <h2 class="mb-4">新規投稿</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3"><label class="form-label">ファイル1 (写真/動画)</label><input type="file" name="file1" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label">ファイル2 (比較用動画 - 任意)</label><input type="file" name="file2" class="form-control"></div>
+            <div class="mb-3"><label class="form-label">キャプション</label><textarea name="caption" class="form-control" rows="3"></textarea></div>
+            <button type="submit" class="btn btn-primary w-100">投稿する</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

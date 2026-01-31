@@ -1,0 +1,26 @@
+# Pythonキャッシュ
+__pycache__/
+*.pyc
+
+# 仮想環境
+venv/
+.venv/
+env/
+
+# データベース
+*.db
+
+# ユーザーがアップロードしたファイル（フォルダ自体は残し、中身だけ除外する場合）
+static/uploads/*
+# ただし、.gitkeepを使ってフォルダ構造だけ維持するのが一般的です
+!static/uploads/.gitkeep
+
+# OS・エディタ設定
+.DS_Store
+.vscode/
+.idea/
+
+# 環境変数（将来的に作成する場合）
+.env
+
+models/

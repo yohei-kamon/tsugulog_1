@@ -1,0 +1,10 @@
+flask==3.0.0
+flask-login==0.6.3
+flask-wtf==1.2.1
+peewee==3.17.0
+pillow==10.4.0
+email-validator
+
+opencv-python  # 画像・動画処理
+mediapipe>=0.10.10      # 人体骨格検知（Google製AIライブラリ）
+numpy          # 数値計算

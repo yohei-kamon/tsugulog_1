@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <strong>@{{ post.user.username }} の投稿</strong>
+                <a href="/" class="btn btn-sm btn-outline-secondary">戻る</a>
+            </div>
+
+            <!-- 動画表示エリア -->
+            {% if post.analyzed_file_path %}
+                <div class="bg-black text-center">
+                    <h6 class="text-white p-2 mb-0">AI解析済みビデオ</h6>
+                    <video src="/static/uploads/{{post.analyzed_file_path}}" class="w-100" controls></video>
+                </div>
+            {% elif post.is_comparison %}
+                <div class="row g-0 bg-black">
+                    <div class="col-6 border-end border-secondary text-center">
+                        <video id="v-left" src="/static/uploads/{{post.file_path}}" class="w-100"></video>
+                        <div class="p-2">
+                            <button class="btn btn-sm btn-light" onclick="vL.play()">再生</button>
+                            <button class="btn btn-sm btn-light" onclick="vL.pause()">停止</button>
+                        </div>
+                    </div>
+                    <div class="col-6 text-center">
+                        <video id="v-right" src="/static/uploads/{{post.file_path_2}}" class="w-100"></video>
+                        <div class="p-2">
+                            <button class="btn btn-sm btn-light" onclick="vR.play()">再生</button>
+                            <button class="btn btn-sm btn-light" onclick="vR.pause()">停止</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 p-3 bg-light">
+                    <button class="btn btn-dark" onclick="syncPlay()">同時再生 (同期比較)</button>
+                    <form action="/post/{{post.id}}/analyze" method="POST">
+                        <button type="submit" class="btn btn-primary w-100">AI解析を実行する (骨格・差分抽出)</button>
+                    </form>
+                </div>
+            {% else %}
+                <!-- 通常の投稿表示（省略） -->
+            {% endif %}
+
+            <div class="card-body">
+                <h5>{{ post.caption }}</h5>
+                <p class="text-muted small">投稿日: {{ post.created_at }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const vL = document.getElementById('v-left');
+    const vR = document.getElementById('v-right');
+
+    function syncPlay() {
+        vL.currentTime = 0; vR.currentTime = 0;
+        vL.play(); vR.play();
+    }
+</script>
+{% endblock %}
